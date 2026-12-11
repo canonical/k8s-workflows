@@ -1,0 +1,146 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+name: Charm CI
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Subdirectory containing pyproject.toml and uv.lock
+        type: string
+        default: "."
+      python-versions:
+        description: JSON array of Python versions for unit tests (first entry is used for linting)
+        type: string
+        default: '["3.12"]'
+      uv-version:
+        description: Optional uv version to install (empty uses setup-uv default)
+        type: string
+        default: ""
+      lint-group:
+        description: uv dependency group containing ruff and ty
+        type: string
+        default: "lint"
+      unit-group:
+        description: uv dependency group containing pytest and coverage
+        type: string
+        default: "unit"
+      lint-paths:
+        description: Space-separated paths passed to ruff format and ruff check
+        type: string
+        default: "."
+      ruff-config:
+        description: Optional path to ruff config file (e.g. pyproject.toml)
+        type: string
+        default: ""
+      typecheck-paths:
+        description: Space-separated paths passed to ty check
+        type: string
+        default: "."
+      ty-args:
+        description: Extra arguments passed to ty check
+        type: string
+        default: "--exit-zero-on-warning"
+      run-ty:
+        description: Whether to run ty type checking in the lint job
+        type: boolean
+        default: true
+      unit-paths:
+        description: Space-separated paths passed to pytest
+        type: string
+        default: "tests/unit"
+      coverage-sources:
+        description: Comma-separated paths passed to coverage --source
+        type: string
+        default: "src"
+      pythonpath:
+        description: Optional PYTHONPATH for unit tests
+        type: string
+        default: ""
+      pytest-args:
+        description: Extra arguments passed to pytest
+        type: string
+        default: "-vv --tb=native"
+      runner:
+        description: GitHub runner label
+        type: string
+        default: "ubuntu-24.04"
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ${{ inputs.runner }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          persist-credentials: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          enable-cache: true
+          version: ${{ inputs.uv-version }}
+          python-version: ${{ fromJson(inputs.python-versions)[0] }}
+
+      - name: Check formatting (ruff)
+        run: |
+          CONFIG_ARG="${{ inputs.ruff-config != '' && format('--config {0}', inputs.ruff-config) || '' }}"
+          uv run --frozen --group "${{ inputs.lint-group }}" ruff format --check $CONFIG_ARG ${{ inputs.lint-paths }}
+
+      - name: Lint (ruff)
+        run: |
+          CONFIG_ARG="${{ inputs.ruff-config != '' && format('--config {0}', inputs.ruff-config) || '' }}"
+          uv run --frozen --group "${{ inputs.lint-group }}" ruff check $CONFIG_ARG ${{ inputs.lint-paths }}
+
+      - name: Type check (ty)
+        if: ${{ inputs.run-ty }}
+        run: uv run --frozen --group "${{ inputs.lint-group }}" ty check ${{ inputs.ty-args }} ${{ inputs.typecheck-paths }}
+
+  unit:
+    name: Unit tests (Python ${{ matrix.python-version }})
+    runs-on: ${{ inputs.runner }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ${{ fromJson(inputs.python-versions) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          enable-cache: true
+          version: ${{ inputs.uv-version }}
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit tests
+        env:
+          PY_COLORS: "1"
+          PYTHONPATH: ${{ inputs.pythonpath }}
+        run: |
+          uv run --frozen --group "${{ inputs.unit-group }}" \
+            coverage run --source="${{ inputs.coverage-sources }}" \
+            -m pytest ${{ inputs.unit-paths }} ${{ inputs.pytest-args }}
+
+      - name: Coverage report
+        if: ${{ always() }}
+        run: |
+          uv run --frozen --group "${{ inputs.unit-group }}" coverage report --show-missing
+          {
+            echo "### Unit Test Coverage (Python ${{ matrix.python-version }})"
+            echo ""
+            uv run --frozen --group "${{ inputs.unit-group }}" coverage report --format=markdown
+          } >> "$GITHUB_STEP_SUMMARY"

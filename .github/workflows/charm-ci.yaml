@@ -7,45 +7,41 @@ on:
   workflow_call:
     inputs:
       working-directory:
-        description: Subdirectory containing pyproject.toml and uv.lock
+        description: Directory containing pyproject.toml and uv.lock
         type: string
         default: "."
       python-versions:
-        description: JSON array of Python versions for unit tests (first entry is used for linting)
+        description: JSON array of Python versions for unit tests (the first one is used for linting)
         type: string
         default: '["3.12"]'
       uv-version:
-        description: Optional uv version to install (empty uses setup-uv default)
+        description: uv version to install (empty uses the setup-uv default)
         type: string
         default: ""
       lint-group:
-        description: uv dependency group containing ruff and ty
+        description: uv dependency group providing ruff and ty
         type: string
         default: "lint"
       unit-group:
-        description: uv dependency group containing pytest and coverage
+        description: uv dependency group providing pytest and coverage
         type: string
         default: "unit"
       lint-paths:
-        description: Space-separated paths passed to ruff format and ruff check
+        description: Space-separated paths checked by ruff
         type: string
         default: "."
       ruff-config:
-        description: Optional path to ruff config file (e.g. pyproject.toml)
+        description: Path to the ruff configuration file (empty lets ruff discover it)
         type: string
         default: ""
-      typecheck-paths:
-        description: Space-separated paths passed to ty check
-        type: string
-        default: "."
-      ty-args:
-        description: Extra arguments passed to ty check
-        type: string
-        default: "--exit-zero-on-warning"
       run-ty:
-        description: Whether to run ty type checking in the lint job
+        description: Run ty type checking
         type: boolean
         default: true
+      typecheck-paths:
+        description: Space-separated paths checked by ty
+        type: string
+        default: "."
       unit-paths:
         description: Space-separated paths passed to pytest
         type: string
@@ -54,10 +50,6 @@ on:
         description: Comma-separated paths passed to coverage --source
         type: string
         default: "src"
-      pythonpath:
-        description: Optional PYTHONPATH for unit tests
-        type: string
-        default: ""
       pytest-args:
         description: Extra arguments passed to pytest
         type: string
@@ -70,6 +62,10 @@ on:
 permissions:
   contents: read
 
+env:
+  LINT_GROUP: ${{ inputs.lint-group }}
+  UNIT_GROUP: ${{ inputs.unit-group }}
+
 jobs:
   lint:
     name: Lint
@@ -77,31 +73,26 @@ jobs:
     defaults:
       run:
         working-directory: ${{ inputs.working-directory }}
+    env:
+      LINT_PATHS: ${{ inputs.lint-paths }}
+      RUFF_CONFIG: ${{ inputs.ruff-config }}
+      TYPECHECK_PATHS: ${{ inputs.typecheck-paths }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           persist-credentials: false
-      - name: Set up uv
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+      - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
         with:
           enable-cache: true
           version: ${{ inputs.uv-version }}
           python-version: ${{ fromJson(inputs.python-versions)[0] }}
-
       - name: Check formatting (ruff)
-        run: |
-          CONFIG_ARG="${{ inputs.ruff-config != '' && format('--config {0}', inputs.ruff-config) || '' }}"
-          uv run --frozen --group "${{ inputs.lint-group }}" ruff format --check $CONFIG_ARG ${{ inputs.lint-paths }}
-
+        run: uv run --frozen --group "$LINT_GROUP" ruff format --check ${RUFF_CONFIG:+--config "$RUFF_CONFIG"} $LINT_PATHS
       - name: Lint (ruff)
-        run: |
-          CONFIG_ARG="${{ inputs.ruff-config != '' && format('--config {0}', inputs.ruff-config) || '' }}"
-          uv run --frozen --group "${{ inputs.lint-group }}" ruff check $CONFIG_ARG ${{ inputs.lint-paths }}
-
+        run: uv run --frozen --group "$LINT_GROUP" ruff check ${RUFF_CONFIG:+--config "$RUFF_CONFIG"} $LINT_PATHS
       - name: Type check (ty)
         if: ${{ inputs.run-ty }}
-        run: uv run --frozen --group "${{ inputs.lint-group }}" ty check ${{ inputs.ty-args }} ${{ inputs.typecheck-paths }}
+        run: uv run --frozen --group "$LINT_GROUP" ty check $TYPECHECK_PATHS
 
   unit:
     name: Unit tests (Python ${{ matrix.python-version }})
@@ -113,34 +104,29 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ${{ fromJson(inputs.python-versions) }}
+    env:
+      PY_COLORS: "1"
+      COVERAGE_SOURCES: ${{ inputs.coverage-sources }}
+      UNIT_PATHS: ${{ inputs.unit-paths }}
+      PYTEST_ARGS: ${{ inputs.pytest-args }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           persist-credentials: false
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+      - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
         with:
           enable-cache: true
           version: ${{ inputs.uv-version }}
           python-version: ${{ matrix.python-version }}
-
       - name: Run unit tests
-        env:
-          PY_COLORS: "1"
-          PYTHONPATH: ${{ inputs.pythonpath }}
-        run: |
-          uv run --frozen --group "${{ inputs.unit-group }}" \
-            coverage run --source="${{ inputs.coverage-sources }}" \
-            -m pytest ${{ inputs.unit-paths }} ${{ inputs.pytest-args }}
-
+        run: uv run --frozen --group "$UNIT_GROUP" coverage run --source="$COVERAGE_SOURCES" -m pytest $UNIT_PATHS $PYTEST_ARGS
       - name: Coverage report
-        if: ${{ always() }}
+        if: ${{ !cancelled() }}
+        env:
+          PYTHON_VERSION: ${{ matrix.python-version }}
         run: |
-          uv run --frozen --group "${{ inputs.unit-group }}" coverage report --show-missing
+          uv run --frozen --group "$UNIT_GROUP" coverage report --show-missing
           {
-            echo "### Unit Test Coverage (Python ${{ matrix.python-version }})"
-            echo ""
-            uv run --frozen --group "${{ inputs.unit-group }}" coverage report --format=markdown
+            echo "### Unit test coverage (Python ${PYTHON_VERSION})"
+            uv run --frozen --group "$UNIT_GROUP" coverage report --format=markdown
           } >> "$GITHUB_STEP_SUMMARY"

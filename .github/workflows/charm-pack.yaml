@@ -1,0 +1,102 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+name: Charm Pack
+
+on:
+  workflow_call:
+    inputs:
+      charm-paths:
+        description: JSON array of charm directories to pack
+        type: string
+        default: '["."]'
+      arches:
+        description: >-
+          JSON array of {id, runs-on} objects specifying target architectures
+          and their GitHub Actions runner labels
+        type: string
+        default: '[{"id":"amd64","runs-on":"ubuntu-24.04"},{"id":"arm64","runs-on":"ubuntu-24.04-arm"}]'
+      charmcraft-channel:
+        description: >-
+          Charmcraft snap channel (if empty, reads .charmcraft-channel from
+          repo root or falls back to latest/stable)
+        type: string
+        default: ""
+      platforms:
+        description: Optional comma-separated list of platforms passed to charmcraft pack --platform
+        type: string
+        default: ""
+      artifact-prefix:
+        description: Prefix for uploaded charm artifact names (<prefix>-<arch>)
+        type: string
+        default: "charms"
+      retention-days:
+        description: Number of days to retain packed charm artifacts
+        type: number
+        default: 1
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    name: Pack charms (${{ matrix.arch.id }})
+    runs-on: ${{ matrix.arch.runs-on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJson(inputs.arches) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          persist-credentials: false
+
+      - name: Setup LXD
+        uses: canonical/setup-lxd@a3c85fc6fb7fff43fcfeae87659e41a8f635b7dd # v0.1.3
+
+      - name: Install charmcraft
+        env:
+          INPUT_CHANNEL: ${{ inputs.charmcraft-channel }}
+        run: |
+          CHANNEL="${INPUT_CHANNEL}"
+          if [[ -z "${CHANNEL}" && -f .charmcraft-channel ]]; then
+            CHANNEL="$(tr -d '[:space:]' < .charmcraft-channel)"
+          fi
+          CHANNEL="${CHANNEL:-latest/stable}"
+          echo "Installing charmcraft from channel: ${CHANNEL}"
+          sudo snap install charmcraft --classic --channel "${CHANNEL}"
+
+      - name: Pack charms
+        env:
+          CHARM_PATHS: ${{ inputs.charm-paths }}
+          PLATFORMS: ${{ inputs.platforms }}
+        run: |
+          set -euo pipefail
+          OUT_DIR="${RUNNER_TEMP}/packed-charms"
+          mkdir -p "${OUT_DIR}"
+
+          PACK_ARGS=(--verbose)
+          if [[ -n "${PLATFORMS}" ]]; then
+            PACK_ARGS+=(--platform "${PLATFORMS}")
+          fi
+
+          while IFS= read -r charm_dir; do
+            echo "::group::Packing ${charm_dir}"
+            (
+              cd "${charm_dir}"
+              charmcraft pack "${PACK_ARGS[@]}"
+              mv ./*.charm "${OUT_DIR}/"
+            )
+            echo "::endgroup::"
+          done < <(jq -r '.[]' <<< "${CHARM_PATHS}")
+
+          ls -lh "${OUT_DIR}"
+
+      - name: Upload packed charms
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        with:
+          name: ${{ inputs.artifact-prefix }}-${{ matrix.arch.id }}
+          path: ${{ runner.temp }}/packed-charms/*.charm
+          retention-days: ${{ inputs.retention-days }}
+          if-no-files-found: error

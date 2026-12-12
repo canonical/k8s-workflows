@@ -1,0 +1,166 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+name: Charm Integration
+
+on:
+  workflow_call:
+    inputs:
+      matrix:
+        description: >-
+          JSON array of test matrix entries. Each entry supports:
+          name (string, required), arch (string, required),
+          runs-on (string or array, required), pytest-args (string, required),
+          python-version (string, optional, default '3.12'),
+          timeout-minutes (number, optional, default 90).
+        type: string
+        required: true
+      working-directory:
+        description: Subdirectory containing pyproject.toml and uv.lock
+        type: string
+        default: "."
+      uv-version:
+        description: Optional uv version to install (empty uses setup-uv default)
+        type: string
+        default: ""
+      integration-group:
+        description: uv dependency group containing pytest and integration test deps
+        type: string
+        default: "integration"
+      juju-channel:
+        description: Juju snap channel to install
+        type: string
+        default: "3/stable"
+      juju-bootstrap-args:
+        description: Extra arguments passed to `juju bootstrap localhost`
+        type: string
+        default: ""
+      artifact-prefix:
+        description: Prefix of packed charm artifacts to download (<prefix>-<arch>)
+        type: string
+        default: "charms"
+      pass-charm-files:
+        description: Pass each downloaded *.charm as --charm-file to pytest
+        type: boolean
+        default: true
+      pytest-base-args:
+        description: >-
+          Common pytest arguments prepended before each matrix entry's pytest-args
+        type: string
+        default: >-
+          -v --tb native -s
+          --log-cli-level INFO
+          --log-format "%(asctime)s %(levelname)s %(message)s"
+          --log-date-format "%Y-%m-%d %H:%M:%S"
+          --exitfirst
+      install-crashdump:
+        description: Install juju-crashdump snap on test runners
+        type: boolean
+        default: true
+      log-paths:
+        description: Newline-separated paths to upload as debug artifacts on failure
+        type: string
+        default: |
+          juju-logs
+          juju-crashdump-*.tar.xz
+      tmate-debug:
+        description: Start a tmate debugging session on failure for pull requests
+        type: boolean
+        default: false
+      tmate-timeout-minutes:
+        description: Timeout in minutes for tmate debugging sessions
+        type: number
+        default: 10
+      default-timeout-minutes:
+        description: Fallback job timeout in minutes when entry.timeout-minutes is unset
+        type: number
+        default: 90
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    name: ${{ matrix.entry.name }}
+    runs-on: ${{ matrix.entry.runs-on }}
+    timeout-minutes: ${{ matrix.entry.timeout-minutes || inputs.default-timeout-minutes }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJson(inputs.matrix) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          persist-credentials: false
+
+      - name: Download packed charms
+        if: ${{ inputs.artifact-prefix != '' }}
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: ${{ inputs.artifact-prefix }}-${{ matrix.entry.arch }}
+          path: ${{ runner.temp }}/charms
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          enable-cache: true
+          version: ${{ inputs.uv-version }}
+          python-version: ${{ matrix.entry.python-version || '3.12' }}
+
+      - name: Setup LXD
+        uses: canonical/setup-lxd@a3c85fc6fb7fff43fcfeae87659e41a8f635b7dd # v0.1.3
+
+      - name: Setup Juju
+        env:
+          JUJU_CHANNEL: ${{ inputs.juju-channel }}
+          JUJU_BOOTSTRAP_ARGS: ${{ inputs.juju-bootstrap-args }}
+          INSTALL_CRASHDUMP: ${{ inputs.install-crashdump }}
+        run: |
+          set -euo pipefail
+          sudo snap install juju --channel "${JUJU_CHANNEL}"
+          if [[ "${INSTALL_CRASHDUMP}" == "true" ]]; then
+            sudo snap install juju-crashdump --classic --channel latest/stable
+          fi
+          mkdir -p "${HOME}/.local/share/juju"
+          # Ensure LXD snap / group is ready before bootstrap
+          sg lxd -c "juju bootstrap localhost ci-controller ${JUJU_BOOTSTRAP_ARGS}"
+
+      - name: Run integration tests
+        env:
+          PASS_CHARM_FILES: ${{ inputs.pass-charm-files }}
+          PYTEST_BASE_ARGS: ${{ inputs.pytest-base-args }}
+          PYTEST_ENTRY_ARGS: ${{ matrix.entry.pytest-args }}
+          CHARMS_DIR: ${{ runner.temp }}/charms
+        run: |
+          set -euo pipefail
+          CHARM_FILE_ARGS=()
+          if [[ "${PASS_CHARM_FILES}" == "true" && -d "${CHARMS_DIR}" ]]; then
+            shopt -s nullglob
+            for charm in "${CHARMS_DIR}"/*.charm; do
+              CHARM_FILE_ARGS+=(--charm-file "${charm}")
+            done
+          fi
+
+          # Split base and entry args respecting shell quoting (e.g. --log-format "...")
+          eval "BASE_ARR=(${PYTEST_BASE_ARGS})"
+          eval "ENTRY_ARR=(${PYTEST_ENTRY_ARGS})"
+
+          sg lxd -c "$(printf '%q ' uv run --frozen --group "${{ inputs.integration-group }}" pytest "${BASE_ARR[@]}" "${CHARM_FILE_ARGS[@]}" "${ENTRY_ARR[@]}")"
+
+      - name: Upload logs and crash dumps
+        if: ${{ failure() && inputs.log-paths != '' }}
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        with:
+          name: logs-${{ matrix.entry.name }}
+          path: ${{ inputs.log-paths }}
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Tmate debugging session
+        if: ${{ failure() && inputs.tmate-debug && github.event_name == 'pull_request' }}
+        uses: canonical/action-tmate@bda82e73586a62bf621881aab872a527c8a46e2d # main
+        timeout-minutes: ${{ inputs.tmate-timeout-minutes }}

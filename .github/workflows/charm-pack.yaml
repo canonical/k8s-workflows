@@ -81,16 +81,16 @@ jobs:
             PACK_ARGS+=(--platform "${PLATFORMS}")
           fi
 
-          while IFS= read -r charm_dir; do
+          mapfile -t CHARM_DIRS < <(jq -r '.[]' <<< "${CHARM_PATHS}")
+          for charm_dir in "${CHARM_DIRS[@]}"; do
             echo "::group::Packing ${charm_dir}"
             (
               cd "${charm_dir}"
-              charmcraft pack "${PACK_ARGS[@]}"
+              charmcraft pack "${PACK_ARGS[@]}" < /dev/null
               mv ./*.charm "${OUT_DIR}/"
             )
             echo "::endgroup::"
-          done < <(jq -r '.[]' <<< "${CHARM_PATHS}")
-
+          done
           ls -lh "${OUT_DIR}"
 
       - name: Upload packed charms

@@ -87,6 +87,9 @@ jobs:
           sudo snap install juju-crashdump --classic
           # The strictly confined juju snap cannot create this directory itself.
           mkdir -p ~/.local/share/juju
+          # IPv4-only, like actions-operator: with IPv6 on lxdbr0 Juju may report a unit's
+          # IPv6 address while the charms advertise IPv4 to each other.
+          lxc network set lxdbr0 ipv6.address none
           juju bootstrap localhost
       - name: Run integration tests
         env:

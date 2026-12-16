@@ -101,6 +101,12 @@ jobs:
           for charm in "$CHARMS_DIR"/*.charm; do
             charms+=(--charm-file "$charm")
           done
+          # download-artifact succeeds when no artifact matches the pattern (e.g. a re-run
+          # after the packed charms expired); without charms the tests would try to build them.
+          if [[ ! -e "${charms[1]}" ]]; then
+            echo "::error::No packed charms in $CHARMS_DIR; re-run the whole workflow to pack them again."
+            exit 1
+          fi
           uv run --frozen --group "$GROUP" pytest "${common[@]}" "${charms[@]}" "${entry[@]}"
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
         if: ${{ failure() }}

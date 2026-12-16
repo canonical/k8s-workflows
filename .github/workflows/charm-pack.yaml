@@ -55,5 +55,6 @@ jobs:
           # Consumers download every charm for an architecture with the pattern charms-<arch>-*.
           name: charms-${{ matrix.arch.id }}-${{ strategy.job-index }}
           path: ${{ matrix.charm-path }}/*.charm
-          retention-days: 1
+          # Long enough to re-run failed integration jobs without re-packing.
+          retention-days: 3
           if-no-files-found: error

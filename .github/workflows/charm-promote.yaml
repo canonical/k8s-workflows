@@ -4,15 +4,8 @@
 name: Charm Promote
 
 # Promotes every charm in charm-paths from one Charmhub channel to another, so that the target
-# serves one commit on every platform the charms declare:
-# 1. Gate: on the declared platforms, the source serves one version (the commit's first 8
-#    characters), equal to `commit` when given, across all charms. With `staging`, the source
-#    must also serve nothing else, because charmcraft promote copies everything it serves.
-# 2. If the target already serves a newer commit, stop without promoting (green).
-# 3. charmcraft promote, one request per charm, in charm-paths order.
-# 4. Verify that the target serves the version on every declared platform of every charm.
-# 5. With `staging`, close the source channel.
-# Re-running a failed run is safe: promoting the same revisions again changes nothing.
+# serves one commit on every platform the charms declare. The checks, the promotion and the
+# verification live in scripts/charm-promote/promote.py, which documents each step.
 
 on:
   workflow_call:
@@ -55,11 +48,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Pinned to a major version: the steps below parse `charmcraft status --format json`.
+      # The script lives next to this workflow, at the commit the caller pinned.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .k8s-workflows
+          persist-credentials: false
+      # Pinned to a major version: promote.py parses `charmcraft status --format json`.
       - name: Install charmcraft
         run: sudo snap install charmcraft --classic --channel 4.x/stable
       - name: Gate, promote and verify
-        shell: python -u {0}
         env:
           CHARM_PATHS: ${{ inputs.charm-paths }}
           FROM_CHANNEL: ${{ inputs.from-channel }}
@@ -69,133 +68,6 @@ jobs:
           CHARMCRAFT_AUTH: ${{ secrets.CHARMHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          import json, os, re, subprocess, sys, time
-
-          SOURCE, TARGET = os.environ["FROM_CHANNEL"], os.environ["TO_CHANNEL"]
-          STAGING = os.environ["STAGING"] == "true"
-          RISK = "(edge|beta|candidate|stable)"
-          VERSION = re.compile(r"^[0-9a-f]{8}$")
-
-
-          def fail(*lines):
-              for line in lines:
-                  print(f"::error::{line}")
-              sys.exit(1)
-
-
-          def run(*args, check=True):
-              result = subprocess.run(args, capture_output=True, text=True)
-              if check and result.returncode:
-                  fail(f"{' '.join(args)} failed: {result.stderr.strip()}")
-              return result
-
-
-          if not re.fullmatch(rf"[^/]+/{RISK}(/[a-z0-9][a-z0-9-]*)?", SOURCE):
-              fail(f"from-channel must be <track>/<risk>[/<branch>], got {SOURCE!r}")
-          if not re.fullmatch(rf"[^/]+/{RISK}", TARGET):
-              fail(f"to-channel must be <track>/<risk>, got {TARGET!r}")
-
-
-          def charm(path):
-              """Return the charm name and its declared (name, channel, architecture) bases."""
-              data = json.loads(run("yq", "-o", "json", ".", f"{path}/charmcraft.yaml").stdout)
-              bases = set()
-              for key, value in (data.get("platforms") or {}).items():
-                  # Shorthand keys are the base; named platforms give it in build-for.
-                  target = ((value or {}).get("build-for") or [key])[0]
-                  match = re.fullmatch(r"([a-z]+)@([0-9.]+):([a-z0-9]+)", target)
-                  if not match:
-                      fail(f"{path}/charmcraft.yaml: cannot read a base from platform {key!r}")
-                  bases.add(match.groups())
-              return data["name"], bases
-
-
-          def served(name, channel):
-              """Return {base: (version, revision)} for the open releases of a channel."""
-              output = run("charmcraft", "status", name, "--format", "json").stdout
-              tracks = json.loads(output) if output.strip() else []
-              releases = {}
-              for track in tracks if isinstance(tracks, list) else []:
-                  for mapping in track["mappings"]:
-                      base = mapping["base"]
-                      for release in mapping["releases"] if base else []:
-                          if release["channel"] == channel and release["status"] == "open":
-                              key = (base["name"], base["channel"], base["architecture"])
-                              releases[key] = (release["version"], release["revision"])
-              return releases
-
-
-          def show(base):
-              return "{}@{}:{}".format(*base)
-
-
-          charms = [charm(path) for path in json.loads(os.environ["CHARM_PATHS"])]
-
-          # 1. Gate.
-          errors, versions = [], set()
-          for name, bases in charms:
-              source = served(name, SOURCE)
-              errors += [f"{SOURCE} doesn't serve {name} on {show(b)}" for b in sorted(bases - source.keys())]
-              if STAGING:
-                  errors += [f"{SOURCE} still serves {name} on undeclared {show(b)}; close the channel and re-run" for b in sorted(source.keys() - bases)]
-              versions |= {source[b][0] for b in bases & source.keys()}
-          expected = os.environ["COMMIT"][:8]
-          if expected and versions - {expected}:
-              errors.append(f"{SOURCE} serves {sorted(versions)}, expected {expected} everywhere")
-          elif len(versions) > 1:
-              errors.append(f"{SOURCE} serves several versions {sorted(versions)}; promote only a consistent channel")
-          if errors or not versions:
-              fail(*errors or [f"{SOURCE} serves none of the declared platforms"])
-          version = versions.pop()
-          if not VERSION.fullmatch(version):
-              fail(f"{SOURCE} serves version {version!r}, not a commit built by charm-publish.yaml")
-
-          # 2. Stop if the target already serves a newer commit.
-          for name, bases in charms:
-              target = served(name, TARGET)
-              for other in sorted({target[b][0] for b in bases & target.keys()} - {version}):
-                  if not VERSION.fullmatch(other):
-                      print(f"{TARGET} serves {name} version {other!r}, not a commit; treating it as older")
-                      continue
-                  compare = run("gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/compare/{other}...{version}", "--jq", ".status", check=False)
-                  status = compare.stdout.strip()
-                  if status == "behind":
-                      print(f"::notice::{TARGET} already serves {other} for {name}, newer than {version}; not promoting.")
-                      if STAGING:
-                          for staged, _ in charms:
-                              run("charmcraft", "close", staged, SOURCE)
-                      sys.exit(0)
-                  if status not in ("ahead", "identical"):
-                      fail(f"Cannot order {name} {other} in {TARGET} against {version}: {status or compare.stderr.strip()}")
-
-          # 3. Promote, one request per charm.
-          for name, _ in charms:
-              run("charmcraft", "promote", "--name", name, "--from-channel", SOURCE, "--to-channel", TARGET, "--yes")
-              print(f"Promoted {name} from {SOURCE} to {TARGET}")
-
-          # 4. Verify; Charmhub can take a moment to show a release.
-          for attempt in range(5):
-              mismatches = []
-              for name, bases in charms:
-                  target = served(name, TARGET)
-                  mismatches += [
-                      f"{TARGET} serves {name} {target.get(b, ('nothing',))[0]} on {show(b)}, expected {version}"
-                      for b in sorted(bases) if target.get(b, (None,))[0] != version
-                  ]
-              if not mismatches:
-                  break
-              if attempt < 4:
-                  time.sleep(10)
-          else:
-              fail(*mismatches)
-
-          # 5. Close the staging channel so it never holds a stale base.
-          if STAGING:
-              for name, _ in charms:
-                  run("charmcraft", "close", name, SOURCE)
-
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-              summary.write(f"{TARGET} serves {version}:\n\n| Charm | Platform | Revision |\n|---|---|---|\n")
-              for name, bases in charms:
-                  target = served(name, TARGET)
-                  summary.writelines(f"| {name} | {show(b)} | {target[b][1]} |\n" for b in sorted(bases))
+          python3 .k8s-workflows/scripts/charm-promote/promote.py \
+            --charm-paths "$CHARM_PATHS" --from-channel "$FROM_CHANNEL" \
+            --to-channel "$TO_CHANNEL" --commit "$COMMIT" --staging "$STAGING"

@@ -1,0 +1,63 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+name: Charm Update Libs
+
+# Updates the charm libraries under lib/charms and opens (or refreshes) a pull request with them.
+
+on:
+  workflow_call:
+    inputs:
+      charm-path:
+        description: Directory of the charm whose libraries under lib/charms are updated
+        type: string
+        default: "."
+      charmcraft-channel:
+        description: charmcraft snap channel
+        type: string
+        default: latest/stable
+      branch-name:
+        description: Branch the pull request is opened from; it's rewritten on every run
+        type: string
+        default: chore/auto-libs
+      dry-run:
+        description: Fetch the libraries and list the changed files, but open no pull request
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  update-libs:
+    name: Update charm libraries${{ inputs.dry-run && ' (dry run)' || '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # create-pull-request pushes the branch through the API
+      pull-requests: write # create-pull-request opens or updates the pull request
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch libraries
+        working-directory: ${{ inputs.charm-path }}
+        env:
+          CHANNEL: ${{ inputs.charmcraft-channel }}
+        run: |
+          sudo snap install charmcraft --classic --channel "$CHANNEL"
+          # Without arguments, updates every library already under lib/charms; no login needed.
+          charmcraft fetch-lib
+          git status --short
+      - if: ${{ !inputs.dry-run }}
+        uses: canonical/create-pull-request@a7f9e54acb0eaaa09e6c35ff81b9588eb511f362 # main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: update charm libraries"
+          branch-name: ${{ inputs.branch-name }}
+          title: Update charm libraries
+          body: |
+            Automated action to fetch latest version of charm libraries. The branch of this PR
+            will be wiped during the next check. Unless you really know what you're doing, you
+            most likely don't want to push any commits to this branch.
+          upsert: true
+          ignore-no-changes: true

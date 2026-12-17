@@ -1,0 +1,89 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+name: Charm Publish
+
+# Uploads the charms that charm-pack.yaml packed earlier in the same run and releases them.
+# The calling job must need the pack job. Callers should also set workflow-level concurrency
+# without cancel-in-progress, so runs on one branch don't overlap. That still lets a newer push
+# replace a pending run, and a manual re-run of an older run releases over a newer one.
+
+on:
+  workflow_call:
+    inputs:
+      charm-paths:
+        description: JSON array of directories containing a charmcraft.yaml, as passed to charm-pack.yaml
+        type: string
+        default: '["."]'
+      channel:
+        description: Charmhub channel to release the uploaded revisions to, for example latest/edge
+        type: string
+        required: true
+      charmcraft-channel:
+        description: charmcraft snap channel used for the upload
+        type: string
+        default: latest/stable
+      dry-run:
+        description: Select and stamp the charms but upload nothing; CHARMHUB_TOKEN isn't needed
+        type: boolean
+        default: false
+    secrets:
+      CHARMHUB_TOKEN:
+        description: Charmhub credentials allowed to upload and release the charms; required unless dry-run
+        required: false
+
+permissions: {}
+
+jobs:
+  publish:
+    name: Publish ${{ matrix.charm-path }} to ${{ inputs.channel }}${{ inputs.dry-run && ' (dry run)' || '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # upload-charm tags the commit with every uploaded revision
+    strategy:
+      fail-fast: false
+      matrix:
+        charm-path: ${{ fromJson(inputs.charm-paths) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: charms-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/charms
+      - name: Select charms and stamp the version
+        id: charms
+        working-directory: ${{ matrix.charm-path }}
+        env:
+          CHARMS_DIR: ${{ runner.temp }}/charms
+        run: |
+          name=$(yq '.name' charmcraft.yaml)
+          echo "${GITHUB_SHA::8}" > "$RUNNER_TEMP/version"
+          paths=()
+          # charmcraft names the files <name>_<platform>.charm, so k8s_* doesn't match k8s-worker_*.
+          for charm in "$CHARMS_DIR/${name}"_*.charm; do
+            if [[ ! -f "$charm" ]]; then
+              echo "::error::No packed ${name} charms: the pack artifacts are missing or expired, re-run all jobs."
+              exit 1
+            fi
+            # Juju shows this file as the charm version; keep one the charm already ships.
+            zipinfo -1 "$charm" version > /dev/null 2>&1 || (cd "$RUNNER_TEMP" && zip -q "$charm" version)
+            paths+=("$charm")
+            echo "- \`$(basename "$charm")\`" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "paths=$(IFS=,; echo "${paths[*]}")" >> "$GITHUB_OUTPUT"
+      - if: ${{ !inputs.dry-run }}
+        uses: canonical/charming-actions/upload-charm@1753e0803f70445132e92acd45c905aba6473225 # 2.7.0
+        with:
+          built-charm-path: ${{ steps.charms.outputs.paths }}
+          charm-path: ${{ matrix.charm-path }}
+          channel: ${{ inputs.channel }}
+          charmcraft-channel: ${{ inputs.charmcraft-channel }}
+          credentials: ${{ secrets.CHARMHUB_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          tag-prefix: ${{ steps.charms.outputs.name }}
+          upload-image: false

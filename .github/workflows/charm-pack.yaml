@@ -1,0 +1,60 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+name: Charm Pack
+
+on:
+  workflow_call:
+    inputs:
+      charm-paths:
+        description: JSON array of directories containing a charmcraft.yaml
+        type: string
+        default: '["."]'
+      arches:
+        description: JSON array of {"id", "runs-on"} objects, one per architecture to pack for
+        type: string
+        default: '[{"id": "amd64", "runs-on": "ubuntu-24.04"}, {"id": "arm64", "runs-on": "ubuntu-24.04-arm"}]'
+      charmcraft-channel:
+        description: charmcraft snap channel (empty reads .charmcraft-channel, else latest/stable)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    name: Pack ${{ matrix.charm-path }} (${{ matrix.arch.id }})
+    runs-on: ${{ matrix.arch.runs-on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJson(inputs.arches) }}
+        charm-path: ${{ fromJson(inputs.charm-paths) }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          persist-credentials: false
+      - uses: canonical/setup-lxd@a3c85fc6fb7fff43fcfeae87659e41a8f635b7dd # v0.1.3
+        with:
+          channel: latest/stable
+      - name: Install charmcraft
+        env:
+          CHANNEL: ${{ inputs.charmcraft-channel }}
+        run: |
+          if [[ -z "$CHANNEL" && -f .charmcraft-channel ]]; then
+            CHANNEL="$(tr -d '[:space:]' < .charmcraft-channel)"
+          fi
+          sudo snap install charmcraft --classic --channel "${CHANNEL:-latest/stable}"
+      # Packs every platform in charmcraft.yaml that builds on this architecture.
+      - name: Pack
+        working-directory: ${{ matrix.charm-path }}
+        run: charmcraft pack --verbose
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        with:
+          # Consumers download every charm for an architecture with the pattern charms-<arch>-*.
+          name: charms-${{ matrix.arch.id }}-${{ strategy.job-index }}
+          path: ${{ matrix.charm-path }}/*.charm
+          # Long enough to re-run failed integration jobs without re-packing.
+          retention-days: 3
+          if-no-files-found: error

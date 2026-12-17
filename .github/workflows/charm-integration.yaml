@@ -1,0 +1,123 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+name: Charm Integration
+
+on:
+  workflow_call:
+    inputs:
+      matrix:
+        description: >-
+          JSON array of test jobs, each {"name", "arch", "runs-on", "pytest-args"}.
+          Every charm packed by charm-pack.yaml for "arch" is passed to pytest as --charm-file.
+        type: string
+        required: true
+      pytest-args:
+        description: Space-separated pytest arguments shared by every job (no quoting supported)
+        type: string
+        default: ""
+      working-directory:
+        description: Directory containing pyproject.toml and uv.lock
+        type: string
+        default: "."
+      python-version:
+        description: Python version running pytest
+        type: string
+        default: "3.12"
+      uv-version:
+        description: uv version to install (empty uses the setup-uv default)
+        type: string
+        default: ""
+      integration-group:
+        description: uv dependency group providing the integration test dependencies
+        type: string
+        default: "integration"
+      juju-channel:
+        description: Juju snap channel
+        type: string
+        default: "3/stable"
+      log-paths:
+        description: Newline-separated paths, relative to the workspace, uploaded when a job fails
+        type: string
+        default: |
+          juju-logs
+          juju-crashdump-*.tar.xz
+      tmate-debug:
+        description: Open a tmate session when a pull request job fails
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    name: ${{ matrix.entry.name }}
+    runs-on: ${{ matrix.entry.runs-on }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJson(inputs.matrix) }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: charms-${{ matrix.entry.arch }}-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/charms
+      - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          enable-cache: true
+          version: ${{ inputs.uv-version }}
+          python-version: ${{ inputs.python-version }}
+      # Grants the runner user access to the LXD socket through the adm group.
+      - uses: canonical/setup-lxd@a3c85fc6fb7fff43fcfeae87659e41a8f635b7dd # v0.1.3
+        with:
+          channel: latest/stable
+      - name: Bootstrap Juju
+        env:
+          JUJU_CHANNEL: ${{ inputs.juju-channel }}
+        run: |
+          sudo snap install juju --channel "$JUJU_CHANNEL"
+          sudo snap install juju-crashdump --classic
+          # The strictly confined juju snap cannot create this directory itself.
+          mkdir -p ~/.local/share/juju
+          # IPv4-only, like actions-operator: with IPv6 on lxdbr0 Juju may report a unit's
+          # IPv6 address while the charms advertise IPv4 to each other.
+          lxc network set lxdbr0 ipv6.address none
+          juju bootstrap localhost
+      - name: Run integration tests
+        env:
+          GROUP: ${{ inputs.integration-group }}
+          COMMON_ARGS: ${{ inputs.pytest-args }}
+          ENTRY_ARGS: ${{ matrix.entry.pytest-args }}
+          CHARMS_DIR: ${{ runner.temp }}/charms
+        run: |
+          read -ra common <<< "$COMMON_ARGS"
+          read -ra entry <<< "$ENTRY_ARGS"
+          charms=()
+          for charm in "$CHARMS_DIR"/*.charm; do
+            charms+=(--charm-file "$charm")
+          done
+          # download-artifact succeeds when no artifact matches the pattern (e.g. a re-run
+          # after the packed charms expired); without charms the tests would try to build them.
+          if [[ ! -e "${charms[1]}" ]]; then
+            echo "::error::No packed charms in $CHARMS_DIR; re-run the whole workflow to pack them again."
+            exit 1
+          fi
+          uv run --frozen --group "$GROUP" pytest "${common[@]}" "${charms[@]}" "${entry[@]}"
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        if: ${{ failure() }}
+        with:
+          name: logs-${{ matrix.entry.name }}
+          path: ${{ inputs.log-paths }}
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: canonical/action-tmate@bda82e73586a62bf621881aab872a527c8a46e2d # main
+        if: ${{ failure() && inputs.tmate-debug && github.event_name == 'pull_request' }}
+        timeout-minutes: 10

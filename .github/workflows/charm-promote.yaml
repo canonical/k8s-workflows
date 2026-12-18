@@ -1,0 +1,73 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+name: Charm Promote
+
+# Promotes every charm in charm-paths from one Charmhub channel to another, so that the target
+# serves one commit on every platform the charms declare. The checks, the promotion and the
+# verification live in scripts/charm-promote/promote.py, which documents each step.
+
+on:
+  workflow_call:
+    inputs:
+      charm-paths:
+        description: JSON array of directories containing a charmcraft.yaml, in promotion order
+        type: string
+        required: true
+      from-channel:
+        description: Source channel, <track>/<risk> or <track>/<risk>/<branch>
+        type: string
+        required: true
+      to-channel:
+        description: Target channel, <track>/<risk>
+        type: string
+        required: true
+      commit:
+        description: Commit the source must serve; empty accepts any single commit
+        type: string
+        default: ""
+      staging:
+        description: The source is a staging branch owned by this workflow; require exact platforms and close it
+        type: boolean
+        default: false
+    secrets:
+      CHARMHUB_TOKEN:
+        description: Charmhub credentials allowed to read, release and close the charms' channels
+        required: true
+
+permissions: {}
+
+jobs:
+  promote:
+    name: Promote ${{ inputs.from-channel }} to ${{ inputs.to-channel }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read # read charmcraft.yaml and compare commits
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The script lives next to this workflow, at the commit the caller pinned.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .k8s-workflows
+          persist-credentials: false
+      # Pinned to a major version: promote.py parses `charmcraft status --format json`.
+      - name: Install charmcraft
+        run: sudo snap install charmcraft --classic --channel 4.x/stable
+      - name: Gate, promote and verify
+        env:
+          CHARM_PATHS: ${{ inputs.charm-paths }}
+          FROM_CHANNEL: ${{ inputs.from-channel }}
+          TO_CHANNEL: ${{ inputs.to-channel }}
+          COMMIT: ${{ inputs.commit }}
+          STAGING: ${{ inputs.staging }}
+          CHARMCRAFT_AUTH: ${{ secrets.CHARMHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 .k8s-workflows/scripts/charm-promote/promote.py \
+            --charm-paths "$CHARM_PATHS" --from-channel "$FROM_CHANNEL" \
+            --to-channel "$TO_CHANNEL" --commit "$COMMIT" --staging "$STAGING"

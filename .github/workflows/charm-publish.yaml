@@ -1,0 +1,116 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+name: Charm Publish
+
+# Releases the charms that charm-pack.yaml packed earlier in the same run:
+# 1. upload: one job per charm checks that every declared platform was packed, writes the
+#    commit into each charm as its version, and uploads them to the <channel>/staging branch,
+#    which users only get by asking for it by name.
+# 2. release: charm-promote.yaml gates on staging holding this commit on every declared platform
+#    of every charm, skips if <channel> already serves a newer commit, promotes one request per
+#    charm in charm-paths order, verifies <channel> and closes staging.
+# A failed upload therefore never changes <channel>. Callers must serialise runs per channel
+# (workflow-level concurrency without cancel-in-progress), because staging is shared.
+
+on:
+  workflow_call:
+    inputs:
+      charm-paths:
+        description: JSON array of directories containing a charmcraft.yaml, as passed to charm-pack.yaml; also the release order
+        type: string
+        default: '["."]'
+      channel:
+        description: Charmhub channel to release to, <track>/<risk>
+        type: string
+        required: true
+      charmcraft-channel:
+        description: charmcraft snap channel used for the upload
+        type: string
+        default: latest/stable
+      dry-run:
+        description: Check and stamp the charms but upload nothing; CHARMHUB_TOKEN isn't needed
+        type: boolean
+        default: false
+    secrets:
+      CHARMHUB_TOKEN:
+        description: Charmhub credentials allowed to upload, release and close the charms' channels; required unless dry-run
+        required: false
+
+permissions: {}
+
+jobs:
+  upload:
+    name: Upload ${{ matrix.charm-path }} to ${{ inputs.channel }}/staging${{ inputs.dry-run && ' (dry run)' || '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # upload-charm creates a GitHub release for every uploaded revision
+    strategy:
+      fail-fast: false
+      matrix:
+        charm-path: ${{ fromJson(inputs.charm-paths) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: charms-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/charms
+      - name: Check and stamp the charms
+        id: charms
+        working-directory: ${{ matrix.charm-path }}
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          CHARMS_DIR: ${{ runner.temp }}/charms
+        run: |
+          if [[ ! "$CHANNEL" =~ ^[^/]+/(edge|beta|candidate|stable)$ ]]; then
+            echo "::error::channel must be <track>/<risk>, got '$CHANNEL'"
+            exit 1
+          fi
+          name=$(yq '.name' charmcraft.yaml)
+          # The newer-commit check in charm-promote.yaml reads this version, so always overwrite it.
+          echo "${GITHUB_SHA::8}" > "$RUNNER_TEMP/version"
+          paths=()
+          # charmcraft names each file <name>_<platform>.charm, with ':' replaced by '-'.
+          for platform in $(yq '.platforms | keys | .[]' charmcraft.yaml); do
+            charm="$CHARMS_DIR/${name}_${platform//:/-}.charm"
+            if [[ ! -f "$charm" ]]; then
+              echo "::error::Missing $(basename "$charm"): the pack artifacts are missing or expired, re-run all jobs."
+              exit 1
+            fi
+            (cd "$RUNNER_TEMP" && zip -q "$charm" version)
+            paths+=("$charm")
+            echo "- \`$(basename "$charm")\`" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "paths=$(IFS=,; echo "${paths[*]}")" >> "$GITHUB_OUTPUT"
+      - if: ${{ !inputs.dry-run }}
+        uses: canonical/charming-actions/upload-charm@1753e0803f70445132e92acd45c905aba6473225 # 2.7.0
+        with:
+          built-charm-path: ${{ steps.charms.outputs.paths }}
+          charm-path: ${{ matrix.charm-path }}
+          channel: ${{ inputs.channel }}/staging
+          charmcraft-channel: ${{ inputs.charmcraft-channel }}
+          credentials: ${{ secrets.CHARMHUB_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          tag-prefix: ${{ steps.charms.outputs.name }}
+          upload-image: false
+
+  release:
+    needs: upload
+    if: ${{ !inputs.dry-run }}
+    permissions:
+      contents: read # charm-promote.yaml reads charmcraft.yaml and compares commits
+    # `$/` resolves to this repository at the running commit, not to the caller's repository.
+    uses: $/.github/workflows/charm-promote.yaml
+    secrets:
+      CHARMHUB_TOKEN: ${{ secrets.CHARMHUB_TOKEN }}
+    with:
+      charm-paths: ${{ inputs.charm-paths }}
+      from-channel: ${{ inputs.channel }}/staging
+      to-channel: ${{ inputs.channel }}
+      commit: ${{ github.sha }}
+      staging: true

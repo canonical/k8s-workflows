@@ -1,0 +1,2529 @@
+[
+    {
+        "track": "latest",
+        "mappings": [
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "20.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "latest/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/candidate",
+                        "version": "578",
+                        "revision": 578,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/beta",
+                        "version": "578",
+                        "revision": 578,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/edge",
+                        "version": "578",
+                        "revision": 578,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "20.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "latest/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/candidate",
+                        "version": "576",
+                        "revision": 576,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/beta",
+                        "version": "576",
+                        "revision": 576,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/edge",
+                        "version": "576",
+                        "revision": 576,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "latest/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/candidate",
+                        "version": "1900",
+                        "revision": 1900,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/beta",
+                        "version": "1900",
+                        "revision": 1900,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/edge",
+                        "version": "1900",
+                        "revision": 1900,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "latest/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/candidate",
+                        "version": "1901",
+                        "revision": 1901,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/beta",
+                        "version": "1901",
+                        "revision": 1901,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/edge",
+                        "version": "1901",
+                        "revision": 1901,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "latest/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/candidate",
+                        "version": "490edda1",
+                        "revision": 2039,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/beta",
+                        "version": "490edda1",
+                        "revision": 2039,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/edge",
+                        "version": "18a3c6bf",
+                        "revision": 2228,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "latest/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/candidate",
+                        "version": "490edda1",
+                        "revision": 2037,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/beta",
+                        "version": "490edda1",
+                        "revision": 2037,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/edge",
+                        "version": "18a3c6bf",
+                        "revision": 2226,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "26.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "latest/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/candidate",
+                        "version": "2034",
+                        "revision": 2034,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/beta",
+                        "version": "2034",
+                        "revision": 2034,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/edge",
+                        "version": "18a3c6bf",
+                        "revision": 2229,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "26.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "latest/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/candidate",
+                        "version": "490edda1",
+                        "revision": 2038,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/beta",
+                        "version": "490edda1",
+                        "revision": 2038,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "latest/edge",
+                        "version": "18a3c6bf",
+                        "revision": 2227,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "track": "1.30",
+        "mappings": [
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "20.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.30/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "closed",
+                        "channel": "1.30/candidate",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.30/beta",
+                        "version": "65",
+                        "revision": 65,
+                        "resources": [],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.30/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.30/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "closed",
+                        "channel": "1.30/candidate",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.30/beta",
+                        "version": "65",
+                        "revision": 65,
+                        "resources": [],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.30/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.30/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "closed",
+                        "channel": "1.30/candidate",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.30/beta",
+                        "version": "65",
+                        "revision": 65,
+                        "resources": [],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.30/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "track": "1.31",
+        "mappings": [
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "20.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.31/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.31/candidate",
+                        "version": "141",
+                        "revision": 141,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.31/beta",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.31/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "20.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.31/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.31/candidate",
+                        "version": "142",
+                        "revision": 142,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.31/beta",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.31/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.31/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.31/candidate",
+                        "version": "141",
+                        "revision": 141,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.31/beta",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.31/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.31/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.31/candidate",
+                        "version": "142",
+                        "revision": 142,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.31/beta",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.31/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.31/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.31/candidate",
+                        "version": "141",
+                        "revision": 141,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.31/beta",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.31/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.31/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.31/candidate",
+                        "version": "142",
+                        "revision": 142,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.31/beta",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.31/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "track": "1.32",
+        "mappings": [
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "20.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.32/stable",
+                        "version": "1918",
+                        "revision": 1918,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/candidate",
+                        "version": "8c89767d",
+                        "revision": 2174,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/beta",
+                        "version": "8c89767d",
+                        "revision": 2174,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.32/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "20.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.32/stable",
+                        "version": "1916",
+                        "revision": 1916,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/candidate",
+                        "version": "8c89767d",
+                        "revision": 2188,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/beta",
+                        "version": "8c89767d",
+                        "revision": 2188,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.32/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.32/stable",
+                        "version": "1920",
+                        "revision": 1920,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/candidate",
+                        "version": "8c89767d",
+                        "revision": 2178,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/beta",
+                        "version": "8c89767d",
+                        "revision": 2178,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.32/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.32/stable",
+                        "version": "1917",
+                        "revision": 1917,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/candidate",
+                        "version": "8c89767d",
+                        "revision": 2189,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/beta",
+                        "version": "8c89767d",
+                        "revision": 2189,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.32/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.32/stable",
+                        "version": "1921",
+                        "revision": 1921,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/candidate",
+                        "version": "8c89767d",
+                        "revision": 2182,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/beta",
+                        "version": "8c89767d",
+                        "revision": 2182,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.32/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.32/stable",
+                        "version": "1919",
+                        "revision": 1919,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/candidate",
+                        "version": "8c89767d",
+                        "revision": 2190,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/beta",
+                        "version": "8c89767d",
+                        "revision": 2190,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.32/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "26.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.32/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/candidate",
+                        "version": "8c89767d",
+                        "revision": 2183,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/beta",
+                        "version": "8c89767d",
+                        "revision": 2183,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.32/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "26.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.32/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/candidate",
+                        "version": "8c89767d",
+                        "revision": 2191,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.32/beta",
+                        "version": "8c89767d",
+                        "revision": 2191,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.32/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "track": "1.33",
+        "mappings": [
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.33/stable",
+                        "version": "1841",
+                        "revision": 1841,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.33/candidate",
+                        "version": "e09106cb",
+                        "revision": 2175,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.33/beta",
+                        "version": "e09106cb",
+                        "revision": 2175,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.33/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.33/stable",
+                        "version": "1850",
+                        "revision": 1850,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.33/candidate",
+                        "version": "e09106cb",
+                        "revision": 2169,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.33/beta",
+                        "version": "e09106cb",
+                        "revision": 2169,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.33/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.33/stable",
+                        "version": "1842",
+                        "revision": 1842,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.33/candidate",
+                        "version": "e09106cb",
+                        "revision": 2179,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.33/beta",
+                        "version": "e09106cb",
+                        "revision": 2179,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.33/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.33/stable",
+                        "version": "1851",
+                        "revision": 1851,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.33/candidate",
+                        "version": "e09106cb",
+                        "revision": 2173,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.33/beta",
+                        "version": "e09106cb",
+                        "revision": 2173,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.33/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "26.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.33/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.33/candidate",
+                        "version": "e09106cb",
+                        "revision": 2181,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.33/beta",
+                        "version": "e09106cb",
+                        "revision": 2181,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.33/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "26.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.33/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.33/candidate",
+                        "version": "e09106cb",
+                        "revision": 2177,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.33/beta",
+                        "version": "e09106cb",
+                        "revision": 2177,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.33/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "track": "1.34",
+        "mappings": [
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.34/stable",
+                        "version": "1843",
+                        "revision": 1843,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.34/candidate",
+                        "version": "2b4a0d75",
+                        "revision": 2196,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.34/beta",
+                        "version": "2b4a0d75",
+                        "revision": 2196,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.34/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.34/stable",
+                        "version": "1852",
+                        "revision": 1852,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.34/candidate",
+                        "version": "2b4a0d75",
+                        "revision": 2165,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.34/beta",
+                        "version": "2b4a0d75",
+                        "revision": 2165,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.34/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.34/stable",
+                        "version": "1844",
+                        "revision": 1844,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.34/candidate",
+                        "version": "2b4a0d75",
+                        "revision": 2197,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.34/beta",
+                        "version": "2b4a0d75",
+                        "revision": 2197,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.34/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.34/stable",
+                        "version": "1853",
+                        "revision": 1853,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.34/candidate",
+                        "version": "2b4a0d75",
+                        "revision": 2170,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.34/beta",
+                        "version": "2b4a0d75",
+                        "revision": 2170,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.34/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "26.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.34/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.34/candidate",
+                        "version": "2b4a0d75",
+                        "revision": 2199,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.34/beta",
+                        "version": "2b4a0d75",
+                        "revision": 2199,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.34/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "26.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.34/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.34/candidate",
+                        "version": "2b4a0d75",
+                        "revision": 2176,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.34/beta",
+                        "version": "2b4a0d75",
+                        "revision": 2176,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.34/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "track": "1.35",
+        "mappings": [
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.35/stable",
+                        "version": "1845",
+                        "revision": 1845,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.35/candidate",
+                        "version": "75993166",
+                        "revision": 2198,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.35/beta",
+                        "version": "75993166",
+                        "revision": 2198,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.35/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "22.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.35/stable",
+                        "version": "1854",
+                        "revision": 1854,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.35/candidate",
+                        "version": "75993166",
+                        "revision": 2185,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.35/beta",
+                        "version": "75993166",
+                        "revision": 2185,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.35/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.35/stable",
+                        "version": "1846",
+                        "revision": 1846,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.35/candidate",
+                        "version": "75993166",
+                        "revision": 2200,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.35/beta",
+                        "version": "75993166",
+                        "revision": 2200,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.35/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.35/stable",
+                        "version": "1855",
+                        "revision": 1855,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.35/candidate",
+                        "version": "75993166",
+                        "revision": 2186,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.35/beta",
+                        "version": "75993166",
+                        "revision": 2186,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.35/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "26.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.35/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.35/candidate",
+                        "version": "75993166",
+                        "revision": 2201,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.35/beta",
+                        "version": "75993166",
+                        "revision": 2201,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.35/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "26.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "closed",
+                        "channel": "1.35/stable",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.35/candidate",
+                        "version": "75993166",
+                        "revision": 2187,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.35/beta",
+                        "version": "75993166",
+                        "revision": 2187,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.35/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "track": "1.36",
+        "mappings": [
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.36/stable",
+                        "version": "d62005d8",
+                        "revision": 2050,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.36/candidate",
+                        "version": "bc9e5d38",
+                        "revision": 2192,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.36/beta",
+                        "version": "bc9e5d38",
+                        "revision": 2192,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.36/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "24.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.36/stable",
+                        "version": "d62005d8",
+                        "revision": 2049,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.36/candidate",
+                        "version": "bc9e5d38",
+                        "revision": 2194,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.36/beta",
+                        "version": "bc9e5d38",
+                        "revision": 2194,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.36/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "26.04",
+                    "architecture": "amd64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.36/stable",
+                        "version": "d62005d8",
+                        "revision": 2052,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.36/candidate",
+                        "version": "bc9e5d38",
+                        "revision": 2193,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.36/beta",
+                        "version": "bc9e5d38",
+                        "revision": 2193,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.36/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            },
+            {
+                "base": {
+                    "name": "ubuntu",
+                    "channel": "26.04",
+                    "architecture": "arm64"
+                },
+                "releases": [
+                    {
+                        "status": "open",
+                        "channel": "1.36/stable",
+                        "version": "d62005d8",
+                        "revision": 2051,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.36/candidate",
+                        "version": "bc9e5d38",
+                        "revision": 2195,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "open",
+                        "channel": "1.36/beta",
+                        "version": "bc9e5d38",
+                        "revision": 2195,
+                        "resources": [
+                            {
+                                "name": "snap-installation",
+                                "revision": 2
+                            }
+                        ],
+                        "expires_at": null
+                    },
+                    {
+                        "status": "tracking",
+                        "channel": "1.36/edge",
+                        "version": null,
+                        "revision": null,
+                        "resources": null,
+                        "expires_at": null
+                    }
+                ]
+            }
+        ]
+    }
+]

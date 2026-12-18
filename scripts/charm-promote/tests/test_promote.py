@@ -5,7 +5,8 @@
 
 channel-map-<charm>.jsonl holds the public channel map of k8s and k8s-worker. On that day:
 latest/edge served 18a3c6bf on 24.04/26.04 and revision numbers on 20.04/22.04, and
-latest/beta mixed 490edda1 with 2034/2035.
+latest/beta mixed 490edda1 with 2034/2035. status-k8s.json is the real output of
+`charmcraft status k8s --format json` (charmcraft 4.5.1) from the same day.
 """
 
 import copy
@@ -370,3 +371,18 @@ def test_rerun_after_success_is_a_no_op(monkeypatch):
 def test_unreadable_platform():
     with pytest.raises(promote.PromoteError, match="cannot read a base"):
         promote.declared_bases({"platforms": {"jammy": None}}, "charm")
+
+
+def test_reads_real_charmcraft_status(monkeypatch):
+    status = (FIXTURES / "status-k8s.json").read_text()
+    monkeypatch.setattr(
+        promote, "run", lambda *args, check=True: subprocess.CompletedProcess(args, 0, status, "")
+    )
+    expected = channel_maps()["k8s"]
+    channels = {
+        r["channel"] for t in json.loads(status) for m in t["mappings"] for r in m["releases"]
+    }
+    # Covers open, closed and tracking channels; only open ones serve anything.
+    for channel in channels:
+        served = {promote.show(b): list(v) for b, v in promote.served("k8s", channel).items()}
+        assert served == expected.get(channel, {}), channel
